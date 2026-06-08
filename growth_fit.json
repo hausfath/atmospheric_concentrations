@@ -1,0 +1,18 @@
+{
+  "alpha": -41.18476475741963,
+  "beta": 0.022313446901236527,
+  "se_alpha": 2.4882843856330488,
+  "se_beta": 0.001240109326695367,
+  "sigma_resid": 0.018704696865778934,
+  "x_mean": 2006.5,
+  "Sxx": 227.5,
+  "n": 14,
+  "fit_start_year": 2000,
+  "fit_end_year": 2013,
+  "target": "total_gtco2",
+  "anchor_year": 2013,
+  "anchor_fitted_total_gtco2": 41.77106415695295,
+  "anchor_observed_total_gtco2": 40.93137471290655,
+  "cf_start_year": 2014,
+  "cf_end_year": 2025
+}

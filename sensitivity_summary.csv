@@ -1,0 +1,8 @@
+specification,is_primary,cf_total_2025_gtco2,observed_total_2025_gtco2,delta_emissions_2025_gtco2,delta_co2_2025_ppm
+log-linear TOTAL 1995-2013 (beta=1.89%/yr),False,51.356,42.229,9.127,6.665
+log-linear TOTAL 1995-2009 (beta=1.75%/yr),False,50.491,42.229,8.262,6.107
+log-linear TOTAL 1990-2009 (beta=1.60%/yr),False,49.587,42.229,7.358,5.521
+log-linear TOTAL 2000-2013 (beta=2.23%/yr),True,53.499,42.229,11.270,8.036
+log-linear TOTAL 2005-2013 (beta=2.04%/yr),False,52.286,42.229,10.057,7.262
+linear-in-levels TOTAL 1995-2013 (0.662 GtCO2/yr),False,48.878,42.229,6.649,5.195
+"log-linear FF 1995-2013, LUC held (beta=2.41%/yr)",False,50.346,42.229,8.117,5.813
