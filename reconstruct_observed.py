@@ -21,7 +21,7 @@ KEY RESULT AND ITS DIRECTION (see co2_reconstruction_methodology.md)
   rather than accelerating, and well within the Joos multi-model structural
   spread. Crucially the sign is reassuring: the Joos IRF is known to slightly
   *under*-predict perturbations (rising Revelle factor; companion methodology
-  Sec. 9), so a structurally-conservative stable-cycle model predicting *more*
+  Sec. 10), so a structurally-conservative stable-cycle model predicting *more*
   airborne CO2 than observed is the opposite of a weakening sink. A sink
   *weakening* would make the model *under*-predict (residual going negative /
   growing faster than linear); we see neither.

@@ -96,7 +96,23 @@ All specifications below anchor at the observed 2013 value and vary the fit wind
 
 Across all reasonable total-emissions specifications Δ CO2(2025) ranges **5.2–8.0 ppm**. The primary 2000–2013 window sits at the **upper end**: it deliberately excludes the slower-growing late 1990s to represent the growth rate prevailing immediately before the plateau, so it yields the steepest log-linear rate of the windows tried (2.23 %/yr). The longer windows (1995–2013, 1995–2009, 1990–2009) progressively dilute that rate by including more slow-growth early years; the linear-in-levels alternative gives the lowest value (slow exponential approximation in the late 2010s). The fossil-only cross-check (an earlier primary) gives 5.81 ppm — lower than the total specifications, because extrapolating fossil-only growth and holding LUC at its declining observed values understates the gap relative to extrapolating the whole pre-plateau total.
 
-## 9. Caveats
+## 9. Attribution: fossil vs land-use sources of the avoided growth (`decompose_fossil_luc.py`)
+
+The headline counterfactual extrapolates *total* emissions at a single 2000–2013 log-linear rate. Because the Joos IRF is linear in emissions, the avoided concentration growth can instead be split additively into the parts attributable to fossil-fuel and land-use (LUC) emissions each deviating from its *own* 2000–2013 trend. We fit a log-linear trend to fossil (2.61 %/yr) and to LUC (+0.48 %/yr, essentially flat) over 2000–2013, extrapolate each from its observed 2013 value, difference each against observed, convolve each emission perturbation separately with the central Joos IRF, and sum.
+
+Result (central multi-model-mean IRF, through 2025):
+
+| Source (vs its 2000–2013 trend) | Avoided CO2 by 2025 | Share |
+|---|---|---|
+| Fossil fuel | 6.5 ppm | 78 % |
+| Land use | 1.8 ppm | 22 % |
+| **Total** | **8.3 ppm** | **100 %** |
+
+About four-fifths of the avoided growth comes from fossil-fuel emissions falling below their 2000–2013 trajectory; the remaining fifth comes from land use, whose emissions fell ~35 % below their roughly-flat early-2000s level. The land-use share widens after ~2016 as observed LUC declined further below trend.
+
+The additive split totals 8.3 ppm, about 0.3 ppm (~3 %) above the headline +8.1 ppm. This is expected, not an inconsistency: the headline fits one log-linear trend to *total* emissions, whereas this decomposition fits the two components separately, and a sum of two exponentials grows slightly faster than a single exponential fit to their sum. The 78/22 split is robust to this. This is a central (mean) decomposition; uncertainty for the total is characterised in §6–§7.
+
+## 10. Caveats
 
 - **Functional form (log-linear on a sum).** See §3. Over the primary 2000–2013 window the log-linear form is statistically adequate (no significant curvature, p ≈ 0.17). The longer 1995–2013 window shows marginal curvature (p ≈ 0.07) that biases its β̂ conservatively — one reason the shorter window is preferred.
 - **Window choice / upper-end estimate.** The 2000–2013 window deliberately excludes the slower-growing late 1990s and therefore gives the steepest rate (2.23 %/yr) and the largest Δ CO2(2025) of the windows tried (§8). It represents the growth rate prevailing in the decade just before the plateau; longer windows that include the 1990s give 5.5–6.7 ppm. The headline +8.1 ppm should be read as the upper end of the 5.2–8.0 ppm specification range, not its centre.
@@ -107,7 +123,7 @@ Across all reasonable total-emissions specifications Δ CO2(2025) ranges **5.2�
 - **Joos parametric spread vs. multi-model spread.** Independent parametric perturbation of (a₀, τ₁, τ₂) cannot fully reproduce the cross-model structural spread because the published table of per-model parameters is in the Joos et al. 2013 *supplement* (not local). The calibrated parametric spread captures ~80 % of the 5–95 % range from Table 4 but is narrower; this somewhat understates IRF uncertainty. A future improvement would be to bootstrap from the 14-model per-model parameter set.
 - **GCB 2025 = projection.** The 2025 row of GCB is a preliminary projection of fossil and LUC emissions released in Nov 2025, with NOAA's 2025 CO2 ppm being preliminary (year-of-record). Both will be revised slightly in subsequent GCB / NOAA releases. The analysis is reproducible against the cached files.
 
-## 10. Reproducibility
+## 11. Reproducibility
 
 ```
 python build_counterfactual.py    # data loading, total-emissions fit, central CF emissions
@@ -115,11 +131,12 @@ python run_irf_montecarlo.py      # Monte Carlo, summary + ensemble CSVs
 python plot_co2_panels.py         # three figures
 python plot_seasonal_overlay.py   # Keeling-curve overlay
 python sensitivity_start_window.py # sensitivity table + figure
+python decompose_fossil_luc.py    # fossil vs land-use attribution (Sec. 9)
 ```
 
 Random seed: `20260520`. All output CSVs are deterministic for a fixed seed.
 
-## 11. References
+## 12. References
 
 - Friedlingstein, P. et al. (2025). Global Carbon Budget 2025. *Earth System Science Data* (in press; Nov 2025 release).
 - Joos, F. et al. (2013). Carbon dioxide and climate impulse response functions for the computation of greenhouse gas metrics: a multi-model analysis. *Atmospheric Chemistry and Physics* **13**, 2793–2825.

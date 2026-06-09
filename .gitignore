@@ -8,6 +8,9 @@ counterfactual_co2_ensemble.csv
 irf_calibration.csv
 counterfactual_co2_monthly.csv
 
+# Local exploratory work, not shared
+temp_files/
+
 # OS / editor cruft
 .DS_Store
 *.swp
